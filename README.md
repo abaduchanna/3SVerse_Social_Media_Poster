@@ -22,7 +22,7 @@ Shared architecture (the proven one): **own Chrome profile per platform** (`%APP
 
 ```
 pip install selenium pillow
-python social_media_poster.py
+python social_media_poster_qt.py
 ```
 
 1. **Generate the campaign pack** — two ways:

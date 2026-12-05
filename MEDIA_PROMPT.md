@@ -86,7 +86,7 @@ brand wordmark. Add a subtle progress bar. Export 1080×1920 MP4 H.264.
 
 ## Then: schedule it
 
-1. Open **3SVerse Social Media Poster** (`python social_media_poster.py`).
+1. Open **3SVerse Social Media Poster** (`python social_media_poster_qt.py`).
 2. Each tab → **Browse** → pick that platform's folder → **Load**.
 3. Tick the days → **Schedule…** → start date + time → the app drives the
    real platform composer (Planner / Studio / LinkedIn) and commits native

@@ -28,7 +28,7 @@ import youtube_workflow
 import fbg_workflow
 
 APP_NAME = "3SVerse Social Media Poster"
-VERSION = "3.0.2"
+VERSION = "3.0.3"
 
 # Same brand palette as linkedin_poster.py's BG/PANEL/.../GRAD constants -
 # copied as literal values instead of `import linkedin_poster as lp` because

@@ -82,15 +82,15 @@ jobs:
       - name: Rename exe
         shell: pwsh
         run: |
-          Move-Item dist\social_media_poster_qt.exe dist\3SVerse_Social_Media_Poster_Qt.exe -Force
-          (Get-Item dist\3SVerse_Social_Media_Poster_Qt.exe).Length
+          Move-Item dist\social_media_poster_qt.exe dist\3SVerse_Social_Media_Poster.exe -Force
+          (Get-Item dist\3SVerse_Social_Media_Poster.exe).Length
 
       - name: Upload Qt exe artifact
         uses: actions/upload-artifact@v4
         with:
           retention-days: 1
           name: exe-qt
-          path: dist/3SVerse_Social_Media_Poster_Qt.exe
+          path: dist/3SVerse_Social_Media_Poster.exe
           if-no-files-found: error
 
   release:
@@ -109,4 +109,4 @@ jobs:
           tag_name: social-poster-v${{ needs.build_qt.outputs.version }}
           name: 3SVerse Social Media Poster ${{ needs.build_qt.outputs.version }}
           files: |
-            dist/3SVerse_Social_Media_Poster_Qt.exe
+            dist/3SVerse_Social_Media_Poster.exe

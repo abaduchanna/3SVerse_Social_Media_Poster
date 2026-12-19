@@ -15,9 +15,9 @@
   <main>
     <section class="card">
       <h2>1. Link campaign folders</h2>
-      <label>Campaign folder 1<input id="folder1" type="file" webkitdirectory multiple></label>
+      <label>Campaign folder 1<input id="folder1" type="file" webkitdirectory multiple title="folder1"></label>
       <p id="folder1Summary" class="hint">Choose the folder containing the campaign Markdown, images, videos—or all of them.</p>
-      <label>Campaign folder 2 <span class="hint">(optional)</span><input id="folder2" type="file" webkitdirectory multiple></label>
+      <label>Campaign folder 2 <span class="hint">(optional)</span><input id="folder2" type="file" webkitdirectory multiple title="folder2"></label>
       <p id="folder2Summary" class="hint">Use this only when media is in a second folder.</p>
       <details>
         <summary>Windows folder paths</summary>
@@ -37,8 +37,8 @@
       </div>
       <div>
         <h2>3. Media type</h2>
-        <label class="check"><input id="imageType" name="mediaType" type="radio" checked> Use daily campaign images</label>
-        <label class="check"><input id="videoType" name="mediaType" type="radio"> Use daily campaign videos</label>
+        <label class="check"><input id="imageType" name="mediaType" type="radio" checked title="mediaType"> Use daily campaign images</label>
+        <label class="check"><input id="videoType" name="mediaType" type="radio" title="mediaType"> Use daily campaign videos</label>
         <p class="hint">Only one media post is scheduled per campaign day.</p>
       </div>
     </section>
@@ -49,14 +49,15 @@
     </section>
 
     <section class="card actions">
-      <button id="openLinkedIn" class="secondary">Open LinkedIn Page</button>
-      <button id="start">Schedule all daily posts</button>
-      <button id="stop" class="danger" disabled>Stop after current post</button>
+      <button id="openLinkedIn" class="secondary" title="Open LinkedIn Page">Open LinkedIn Page</button>
+      <button id="start" title="Schedule all daily posts">Schedule all daily posts</button>
+      <button id="stop" class="danger" disabled title="Stop after current post">Stop after current post</button>
       <p id="status" role="status">Ready.</p>
     </section>
   </main>
   <footer>v1.2.0 · 3SVerse · Persistent daily progress</footer>
   <script src="lib.js"></script>
   <script src="app.js"></script>
+<script src="ui_tooltips.js" defer></script>
 </body>
 </html>

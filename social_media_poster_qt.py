@@ -28,7 +28,7 @@ import youtube_workflow
 import fbg_workflow
 
 APP_NAME = "3SVerse Social Media Poster"
-VERSION = "3.0.3"
+VERSION = "3.0.4"
 
 # Same brand palette as linkedin_poster.py's BG/PANEL/.../GRAD constants -
 # copied as literal values instead of `import linkedin_poster as lp` because
@@ -1045,6 +1045,11 @@ def _enable_dpi_awareness():
 def main():
     _enable_dpi_awareness()
     app = QApplication(sys.argv)
+    try:
+        import ui_tooltips_qt
+        ui_tooltips_qt.install(app)
+    except Exception:
+        pass  # tooltips are cosmetic
     win = MainWindow()
     sync_titlebar_qt(win, dark=True)
     win.show()

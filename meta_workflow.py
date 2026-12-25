@@ -4,7 +4,7 @@
 3SVerse LinkedIn Poster — Meta Planner Mode (browser workflow).
 
 Faithful Python/Selenium port of the 3SVerse Meta Planner Scheduler
-Chrome extension (3SVerse_Social_Campaign_Assistant/meta-planner-scheduler
+Chrome extension (BuzzWaggon/meta-planner-scheduler
 v1.6.0). Same command-for-command CDP driving against the user's own
 logged-in Chrome session in a dedicated profile: content.js locators and
 state → META_STATE_JS via execute_script; background.js scheduleItem →

@@ -182,7 +182,7 @@ PRODUCTS = [
                  "#SoftwareReseller", "#DigitalGoods", "#RetailTools"],
     },
     {
-        "name": "3SVerse POS",
+        "name": "GallaGuru",
         "family": "3sverse",
         "hook": ["Your POS shouldn't need a training course.",
                  "Checkout queues are where shops lose regulars.",
@@ -192,7 +192,7 @@ PRODUCTS = [
                  "today'. Every day.",
                  "Stock counts live in three places and disagree in "
                  "all of them. Shrinkage hides in the gap."],
-        "fix": ["3SVerse POS rings fast, tracks every unit's IMEI, and "
+        "fix": ["GallaGuru rings fast, tracks every unit's IMEI, and "
                 "keeps stock honest across counters — built for phone "
                 "and accessory retail.",
                  "Scan, sell, done. POS keeps inventory and sales in "
@@ -934,7 +934,7 @@ def have_ffmpeg():
 def main(argv=None):
     ap = argparse.ArgumentParser(
         description="Generate the full campaign content pack for the "
-                    "3SVerse Social Assistant extensions.")
+                    "BuzzWaggon extensions.")
     ap.add_argument("--month", help="YYYY-MM (default: current month)")
     ap.add_argument("--days", type=int, help="campaign length override")
     ap.add_argument("--seed", type=int, default=None,

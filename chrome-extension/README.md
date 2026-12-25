@@ -1,4 +1,4 @@
-# 3SVerse LinkedIn Campaign Uploader
+# BuzzWaggon: LinkedIn Campaign Uploader
 
 Version 1.2.0 schedules exactly one LinkedIn company-page post per campaign day. It commits the schedule date/time first, returns to the scheduled composer, and only then inserts and verifies the complete caption and hashtags before the final Schedule click. It now keeps persistent per-day status, labels earlier campaign days Skipped when starting from the middle, and continues trusted automation while its tab is unfocused. The native file chooser remains intercepted, so no Windows Explorer popup is left open.
 
@@ -40,7 +40,7 @@ The extension uses LinkedIn's live-inspected `Schedule post` fields (`Date`, `Ti
 
 This is the **full, unmodified source** of the LinkedIn Campaign Uploader
 extension (v1.2.0) from
-`abaduchanna/3SVerse_Social_Campaign_Assistant` → `linkedin-campaign-uploader/`.
+`abaduchanna/BuzzWaggon` → `linkedin-campaign-uploader/`.
 
 It is shipped here as the **workflow reference for Browser Mode** in the
 LinkedIn Poster: `web_workflow.py` is a command-for-command Python/Selenium

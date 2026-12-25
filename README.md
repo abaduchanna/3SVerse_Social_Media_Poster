@@ -1,4 +1,6 @@
-# 3SVerse Social Media Poster
+# PostPourri
+
+Formerly 3SVerse Social Media Poster. Settings, schedules and Chrome logins stay in the same folder.
 
 **Developed by www.3SVerse.com (c) 2026** · Independent vendor — not affiliated with LinkedIn, Meta, YouTube or Facebook.
 
@@ -15,8 +17,8 @@ Shared architecture (the proven one): **own Chrome profile per platform** (`%APP
 
 ---
 
-## Download (latest: social-poster-v3.0.2)
-`3SVerse_Social_Media_Poster.exe` — single Windows exe, no installer.
+## Download (latest: social-poster-v3.1.0)
+`PostPourri.exe` — single Windows exe, no installer.
 
 ## Run it
 

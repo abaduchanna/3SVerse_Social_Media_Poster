@@ -27,8 +27,8 @@ import meta_workflow
 import youtube_workflow
 import fbg_workflow
 
-APP_NAME = "3SVerse Social Media Poster"
-VERSION = "3.0.4"
+APP_NAME = "PostPourri"
+VERSION = "3.1.0"
 
 # Same brand palette as linkedin_poster.py's BG/PANEL/.../GRAD constants -
 # copied as literal values instead of `import linkedin_poster as lp` because
@@ -874,17 +874,18 @@ class MainWindow(QMainWindow):
 
         trow = QHBoxLayout()
         trow.setAlignment(Qt.AlignHCenter)
-        l1 = QLabel("SOCIAL MEDIA ")
+        trow.setSpacing(0)
+        l1 = QLabel("POST")
         l1.setStyleSheet(f"color: {TEXT}; font-size: 20pt;")
         trow.addWidget(l1)
-        l2 = QLabel("POSTER")
+        l2 = QLabel("POURRI")
         l2.setStyleSheet(f"color: {CYAN}; font-size: 20pt;")
         trow.addWidget(l2)
         trow_wrap = QWidget()
         trow_wrap.setLayout(trow)
         band.addWidget(trow_wrap, 0, Qt.AlignHCenter)
 
-        eyebrow = QLabel("3SVERSE · FOUR-PLATFORM CAMPAIGN CONSOLE")
+        eyebrow = QLabel("FOUR-PLATFORM CAMPAIGN CONSOLE")
         eyebrow.setStyleSheet(f"color: {DIM}; font-family: {MONO}; font-size: 7pt; font-weight: bold;")
         eyebrow.setAlignment(Qt.AlignHCenter)
         band.addWidget(eyebrow)

@@ -1,6 +1,6 @@
-name: Build Social Media Poster
+name: Build PostPourri
 
-# Seller-only tool - builds 3SVerse Social Media Poster as a SINGLE .exe
+# Seller-only tool - builds PostPourri as a SINGLE .exe
 # (Nuitka --onefile) and attaches the exe itself to a release in this
 # PRIVATE repo. No zip folder — the release asset IS the runnable exe.
 # NOTE: a onefile exe self-extracts into a cache dir at runtime, which
@@ -54,6 +54,32 @@ jobs:
         run: |
           python -c "import base64; enc=lambda p: base64.b64encode(open(p,'rb').read()).decode('ascii'); open('embedded_brand_assets.py','w').write('EMBEDDED_LINKEDIN_B64 = \"%s\"\nEMBEDDED_META_B64 = \"%s\"\nEMBEDDED_YOUTUBE_B64 = \"%s\"\nEMBEDDED_FACEBOOK_B64 = \"%s\"\nEMBEDDED_LOGO_B64 = \"%s\"\nEMBEDDED_ICO_B64 = \"%s\"\nEMBEDDED_SPIRAL_B64 = \"%s\"\nEMBEDDED_ORB_B64 = \"%s\"\n' % (enc('brand_linkedin.png'), enc('brand_meta.png'), enc('brand_youtube.png'), enc('brand_facebook.png'), enc('3sverse_logo_header.png'), enc('3sverse_icon.ico'), enc('spiral.webp'), enc('orb.webp')))"
 
+      - name: Open the window once and keep a picture
+        shell: bash
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QT_QPA_FONTDIR: C:\Windows\Fonts
+        run: |
+          cat > "$RUNNER_TEMP/shot.py" <<'PY'
+          import sys
+          sys.path.insert(0, ".")
+          import social_media_poster_qt as app
+          from PySide6.QtWidgets import QApplication
+          q = QApplication([])
+          w = app.MainWindow()
+          w.show()
+          q.processEvents()
+          assert "PostPourri" in w.windowTitle(), w.windowTitle()
+          assert w.grab().save("window.png")
+          PY
+          python "$RUNNER_TEMP/shot.py"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: window
+          path: window.png
+          retention-days: 3
+
       - name: Build with Nuitka (onefile, PySide6/Qt)
         shell: cmd
         run: >
@@ -63,9 +89,9 @@ jobs:
           --windows-icon-from-ico=3sverse_icon.ico
           --onefile-windows-splash-screen-image=splash.png
           --company-name="3S Verse"
-          --product-name="3SVerse Social Media Poster"
+          --product-name="PostPourri"
           --file-version="${{ env.VERSION }}.0" --product-version="${{ env.VERSION }}.0"
-          --file-description="3SVerse Social Media Poster Qt (LinkedIn / Meta / YouTube / FB Groups campaign scheduler)"
+          --file-description="PostPourri Qt (LinkedIn / Meta / YouTube / FB Groups campaign scheduler)"
           --onefile-tempdir-spec="%CACHE_DIR%/{PRODUCT}Qt/{VERSION}"
           --python-flag=no_asserts,no_docstrings
           --include-package=selenium
@@ -82,15 +108,15 @@ jobs:
       - name: Rename exe
         shell: pwsh
         run: |
-          Move-Item dist\social_media_poster_qt.exe dist\3SVerse_Social_Media_Poster.exe -Force
-          (Get-Item dist\3SVerse_Social_Media_Poster.exe).Length
+          Move-Item dist\social_media_poster_qt.exe dist\PostPourri.exe -Force
+          (Get-Item dist\PostPourri.exe).Length
 
       - name: Upload Qt exe artifact
         uses: actions/upload-artifact@v4
         with:
           retention-days: 1
           name: exe-qt
-          path: dist/3SVerse_Social_Media_Poster.exe
+          path: dist/PostPourri.exe
           if-no-files-found: error
 
   release:
@@ -101,12 +127,16 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           path: dist
+          pattern: exe-*
           merge-multiple: true
 
       - name: Attach to release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: social-poster-v${{ needs.build_qt.outputs.version }}
-          name: 3SVerse Social Media Poster ${{ needs.build_qt.outputs.version }}
+          name: PostPourri ${{ needs.build_qt.outputs.version }}
+          body: |
+            3SVerse Social Media Poster is now called PostPourri. Replace the old exe with this one;
+            settings, schedules and the Chrome logins stay where they are.
           files: |
-            dist/3SVerse_Social_Media_Poster.exe
+            dist/PostPourri.exe

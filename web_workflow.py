@@ -3,8 +3,8 @@
 """
 3SVerse LinkedIn Poster — Browser Mode (web workflow).
 
-Faithful Python/Selenium port of the 3SVerse LinkedIn Campaign Uploader
-Chrome extension (source: 3SVerse_Social_Campaign_Assistant /
+Faithful Python/Selenium port of the BuzzWaggon: LinkedIn Campaign Uploader
+Chrome extension (source: BuzzWaggon /
 linkedin-campaign-uploader v1.2.0; full extension source ships in
 chrome-extension/ in this repo). Same command-for-command CDP driving:
 
